@@ -1,0 +1,19 @@
+name: Bot Vinted
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: vus.json
+          key: vus-${{ github.run_id }}
+          restore-keys: vus-
+      - run: python bot.py
+        env:
+          EMAIL: ${{ secrets.EMAIL }}
+          MOT_DE_PASSE: ${{ secrets.MOT_DE_PASSE }}
